@@ -190,8 +190,14 @@ p{max-width:62ch}
 @keyframes slide{to{transform:translateX(-50%)}}
 
 /* ============ SECTION HEADERS ============ */
-.head{max-width:26ch;margin-bottom:clamp(40px,5vw,64px)}
-.head p{margin-top:18px;max-width:52ch;opacity:.82}
+.head{max-width:none;margin-bottom:clamp(40px,5vw,64px)}
+.head h2{max-width:16ch}
+.head p{margin-top:18px;max-width:54ch;opacity:.82}
+@media(min-width:900px){
+  .head{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(30px,4vw,72px);align-items:end}
+  .head h2{max-width:14ch}
+  .head p{margin-top:0;max-width:46ch;padding-bottom:.45em}
+}
 .underline{position:relative;display:inline-block}
 .underline svg{position:absolute;left:0;bottom:-.22em;width:100%;height:.28em;overflow:visible}
 .underline path{fill:none;stroke:var(--accent);stroke-width:9;stroke-linecap:round}
@@ -364,6 +370,8 @@ p{max-width:62ch}
   .contact-grid{grid-template-columns:1fr}
 }
 @media(max-width:700px){
+  .portrait{display:none}
+  .hero{padding-top:clamp(116px,26vw,150px)}
   .grid-2,.grid-4,.bars,.crew,.vgrid3{grid-template-columns:1fr}
   .vcard.feature video{aspect-ratio:16/9}
   .dcard.wide{grid-template-columns:1fr}
