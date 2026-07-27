@@ -1,0 +1,25 @@
+# macOS
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Vercel
+.vercel
+
+# Node (not used by this site, but keeps stray installs out)
+node_modules/
+package-lock.json
+
+# Scratch
+*.log
+tmp/

@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Usman — Video Editor, Web Developer, Designer</title>
+<meta name="description" content="Usman edits video, builds websites and designs brand assets from Lahore. Currently taking freelance work.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/Outfit-var.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#FFFCF2">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Muhammad Usman — Video Editor, Web Developer, Designer">
+<meta property="og:description" content="I cut the footage, build the site, and design everything in between. Lahore based, open for freelance.">
+<meta property="og:image" content="og.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{
+  font-family:'Outfit';
+  src:url('assets/Outfit-var.woff2') format('woff2-variations'),
+      url('assets/Outfit-var.woff2') format('woff2');
+  font-weight:100 900;font-style:normal;font-display:swap;
+}
+/* ============ TOKENS ============ */
+:root{
+  --paper:#FFFCF2;
+  --ink:#141B34;
+  --ink-soft:#40496b;
+  --coral:#FF5D3B;
+  --sun:#FFCE2B;
+  --mint:#0FC1A1;
+  --sky:#3D6EFF;
+  --lilac:#B98BFF;
+  --accent:var(--coral);
+  --r:26px;
+  --edge:2.5px solid var(--ink);
+  --wrap:1240px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{
+  font-family:'Outfit',system-ui,sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  font-size:clamp(1rem,.96rem + .25vw,1.125rem);
+  line-height:1.62;
+  font-weight:400;
+  overflow-x:clip;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:6px}
+
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px;position:relative;z-index:2}
+.sec{padding:clamp(84px,10vw,150px) 0;position:relative;overflow:hidden}
+
+h1,h2,h3,h4{font-weight:800;letter-spacing:-.03em;line-height:1}
+h1{font-size:clamp(3rem,8.4vw,7rem);font-weight:900;line-height:.88;letter-spacing:-.045em}
+h2{font-size:clamp(2.3rem,5.4vw,4.1rem);line-height:.94;letter-spacing:-.035em}
+h3{font-size:clamp(1.25rem,1.9vw,1.6rem);font-weight:700;letter-spacing:-.02em;line-height:1.15}
+p{max-width:62ch}
+.lead{font-size:clamp(1.05rem,1.5vw,1.3rem);font-weight:400;color:var(--ink);opacity:.86}
+
+/* small meta text */
+.meta{font-size:.8125rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em}
+
+/* ============ WAVE DIVIDERS ============ */
+.wave{background:var(--from);line-height:0;position:relative;z-index:1}
+.wave svg{display:block;width:100%;height:clamp(48px,6.4vw,104px)}
+.w-back{fill:var(--to);opacity:.34}
+.w-front{fill:var(--to)}
+
+/* ============ FLOATING OBJECTS ============ */
+.obj{position:absolute;pointer-events:none;z-index:1;will-change:transform}
+.obj svg{display:block;overflow:visible}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-16px) rotate(7deg)}}
+@keyframes bob2{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(14px) rotate(6deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.b1{animation:bob 7s ease-in-out infinite}
+.b2{animation:bob2 9s ease-in-out infinite}
+.b3{animation:spin 22s linear infinite}
+
+/* ============ NAV ============ */
+.nav{position:fixed;top:16px;left:0;right:0;z-index:60;display:flex;justify-content:center;padding:0 16px}
+.navbar{
+  display:flex;align-items:center;gap:8px;
+  width:100%;max-width:var(--wrap);
+  background:rgba(255,252,242,.88);backdrop-filter:blur(14px);
+  border:var(--edge);border-radius:999px;
+  padding:8px 8px 8px 18px;
+  box-shadow:0 6px 0 rgba(20,27,52,.14);
+}
+.brand{display:flex;align-items:center;gap:9px;font-weight:900;letter-spacing:-.03em;font-size:1.05rem;margin-right:auto;padding:10px 8px 10px 0;min-height:44px}
+.brand .dot{width:15px;height:15px;border-radius:50%;background:var(--coral);border:2px solid var(--ink);flex:none}
+.navlinks{display:flex;gap:2px}
+.navlinks a{padding:12px 14px;border-radius:999px;font-weight:600;font-size:.94rem;transition:background .18s,color .18s}
+.navlinks a:hover,.navlinks a.on{background:var(--ink);color:var(--paper)}
+.nav-cta{padding:11px 20px;border-radius:999px;background:var(--coral);border:var(--edge);font-weight:800;font-size:.94rem;transition:transform .16s}
+.nav-cta:hover{transform:translate(-2px,-2px)}
+.burger{display:none;width:46px;height:46px;border:var(--edge);border-radius:50%;align-items:center;justify-content:center;background:var(--sun)}
+.burger span{display:block;width:19px;height:2.5px;background:var(--ink);border-radius:2px;position:relative;transition:.2s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:19px;height:2.5px;background:var(--ink);border-radius:2px;transition:.2s}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.menu{position:fixed;inset:0;background:var(--ink);z-index:55;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:0 30px;transform:translateY(-101%);transition:transform .42s cubic-bezier(.7,0,.2,1)}
+.menu.open{transform:translateY(0)}
+.menu a{color:var(--paper);font-size:clamp(2rem,9vw,3.2rem);font-weight:800;letter-spacing:-.03em}
+.menu a span{color:var(--sun);font-size:.9rem;font-weight:700;vertical-align:super;letter-spacing:.1em}
+
+/* ============ HERO ============ */
+.hero{background:var(--paper);padding:clamp(140px,17vw,190px) 0 0;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.tag{
+  display:inline-flex;align-items:center;gap:9px;
+  background:var(--sun);border:var(--edge);border-radius:999px;
+  padding:8px 17px;font-weight:700;font-size:.92rem;
+  transform:rotate(-2.4deg);margin-bottom:22px;
+  box-shadow:4px 4px 0 var(--ink);
+}
+.tag i{width:9px;height:9px;border-radius:50%;background:var(--ink);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+.swap{
+  display:inline-block;color:var(--accent);
+  -webkit-text-stroke:2px var(--ink);
+  transition:color .4s;
+}
+.swap.go{animation:flipin .5s cubic-bezier(.3,1.2,.4,1)}
+@keyframes flipin{0%{opacity:0;transform:translateY(.35em) rotate(-4deg)}100%{opacity:1;transform:none}}
+.hero p.lead{margin:26px 0 34px;max-width:34ch}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:15px 28px;border-radius:999px;border:var(--edge);
+  font-weight:800;font-size:1rem;box-shadow:5px 5px 0 var(--ink);
+  transition:transform .16s,box-shadow .16s;
+}
+.btn:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--ink)}
+.btn.fill{background:var(--ink);color:var(--paper);box-shadow:5px 5px 0 var(--accent)}
+.btn.fill:hover{box-shadow:8px 8px 0 var(--accent)}
+.btn.ghost{background:var(--paper)}
+
+.portrait{position:relative;justify-self:center;width:min(100%,400px)}
+.portrait::before{
+  content:"";position:absolute;inset:18px -20px -20px 18px;
+  background:var(--accent);border:3px solid var(--ink);
+  border-radius:58% 42% 47% 53%/45% 52% 48% 55%;
+  animation:morph 14s ease-in-out infinite;transition:background .4s;
+}
+.portrait .frame{
+  position:relative;
+  border:3px solid var(--ink);overflow:hidden;
+  border-radius:58% 42% 47% 53%/45% 52% 48% 55%;
+  animation:morph 14s ease-in-out infinite;
+  background:var(--paper);
+}
+@keyframes morph{
+  0%,100%{border-radius:58% 42% 47% 53%/45% 52% 48% 55%}
+  33%{border-radius:44% 56% 62% 38%/56% 44% 56% 44%}
+  66%{border-radius:52% 48% 38% 62%/40% 62% 38% 60%}
+}
+.portrait img{width:100%;aspect-ratio:1/1.02;object-fit:cover}
+
+/* ============ TIMELINE (signature) ============ */
+.reel{margin-top:clamp(50px,6vw,80px);border-top:var(--edge);background:var(--paper)}
+.reel-bar{max-width:var(--wrap);margin:0 auto;padding:14px 24px 0;display:flex;align-items:center;gap:14px}
+.tc{font-variant-numeric:tabular-nums;font-weight:700;font-size:.84rem;letter-spacing:.05em;background:var(--ink);color:var(--sun);padding:5px 11px;border-radius:7px}
+.reel-bar .meta{opacity:.55}
+.reel-hint{margin-left:auto;font-weight:600;font-size:.85rem;opacity:.65}
+.track{max-width:var(--wrap);margin:0 auto;padding:12px 24px 26px;display:flex;gap:10px;position:relative}
+.clip{
+  position:relative;text-align:left;border:var(--edge);border-radius:16px;
+  padding:16px 18px 18px;min-height:104px;overflow:hidden;
+  background:var(--paper);transition:transform .2s,background .25s,box-shadow .2s;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.clip::before{content:"";position:absolute;inset:0 auto 0 0;width:7px;background:var(--c)}
+.clip .ct{font-weight:800;font-size:1.02rem;letter-spacing:-.02em}
+.clip .cd{font-size:.8125rem;font-weight:700;opacity:.6;letter-spacing:.08em}
+.clip:hover{transform:translateY(-4px)}
+.clip[aria-selected="true"]{background:color-mix(in srgb,var(--c) 45%,var(--paper));box-shadow:0 0 0 3px var(--ink) inset}
+.clip[aria-selected="true"]::before{width:16px}
+.clip[aria-selected="true"] .cd{opacity:.72}
+.playhead{position:absolute;top:0;bottom:14px;width:2.5px;background:var(--ink);transition:left .5s cubic-bezier(.6,0,.2,1);z-index:3}
+.playhead::before{content:"";position:absolute;top:-9px;left:50%;transform:translateX(-50%);border-left:8px solid transparent;border-right:8px solid transparent;border-top:11px solid var(--ink)}
+
+/* ============ RIBBON ============ */
+.ribbon{background:var(--ink);color:var(--paper);transform:rotate(-2.1deg);width:112%;margin-left:-6%;padding:15px 0;overflow:hidden;position:relative;z-index:4}
+.rtrack{display:flex;width:max-content;animation:slide 30s linear infinite}
+.rtrack span{font-weight:800;font-size:clamp(1.05rem,2vw,1.5rem);letter-spacing:-.02em;padding:0 24px;display:flex;align-items:center;gap:24px;white-space:nowrap}
+.rtrack span::after{content:"";width:11px;height:11px;background:var(--sun);border-radius:50%;flex:none}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ============ SECTION HEADERS ============ */
+.head{max-width:26ch;margin-bottom:clamp(40px,5vw,64px)}
+.head p{margin-top:18px;max-width:52ch;opacity:.82}
+.underline{position:relative;display:inline-block}
+.underline svg{position:absolute;left:0;bottom:-.22em;width:100%;height:.28em;overflow:visible}
+.underline path{fill:none;stroke:var(--accent);stroke-width:9;stroke-linecap:round}
+
+/* ============ ABOUT ============ */
+.s-about{background:var(--mint)}
+.about-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(36px,5vw,72px);align-items:center}
+.about-photo{position:relative}
+.about-photo::before{
+  content:"";position:absolute;inset:-18px 20px 22px -20px;
+  background:var(--sun);border:3px solid var(--ink);
+  border-radius:52% 48% 42% 58%/46% 56% 44% 54%;
+}
+.about-photo .frame{position:relative;border:3px solid var(--ink);overflow:hidden;border-radius:46% 54% 58% 42%/52% 44% 56% 48%;background:var(--paper)}
+.about-photo img{width:100%;aspect-ratio:1/1.05;object-fit:cover}
+.about-copy p+p{margin-top:18px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.chip{background:var(--paper);border:var(--edge);border-radius:999px;padding:9px 16px;font-weight:700;font-size:.9rem;box-shadow:3px 3px 0 var(--ink)}
+.chip.hot{background:var(--coral)}
+
+.crew{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:clamp(56px,7vw,90px)}
+.crew-card{display:flex;gap:18px;align-items:center;background:var(--paper);border:var(--edge);border-radius:var(--r);padding:18px;box-shadow:7px 7px 0 var(--ink)}
+.crew-card img{width:92px;height:92px;flex:none;object-fit:cover;border:2.5px solid var(--ink);border-radius:52% 48% 44% 56%/48% 56% 44% 52%}
+.crew-card .role{font-weight:700;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);opacity:.55;margin-top:2px}
+.crew-card p{font-size:.94rem;margin-top:7px;opacity:.8}
+
+/* ============ SKILLS ============ */
+.s-skills{background:var(--ink);color:var(--paper)}
+.s-skills .head p{opacity:.7}
+.bars{display:grid;grid-template-columns:repeat(2,1fr);gap:26px 46px}
+.bar-top{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:9px}
+.bar-top b{font-size:1.15rem;font-weight:700;letter-spacing:-.02em}
+.bar-top i{font-style:normal;font-weight:900;font-size:1.5rem;color:var(--c);font-variant-numeric:tabular-nums}
+.bar{height:16px;border-radius:999px;background:rgba(255,252,242,.13);overflow:hidden}
+.bar span{display:block;height:100%;width:0;border-radius:999px;background:var(--c);transition:width 1.1s cubic-bezier(.2,.8,.3,1)}
+
+/* ============ CARD GRIDS ============ */
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(22px,2.6vw,34px)}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{
+  background:var(--paper);border:var(--edge);border-radius:var(--r);overflow:hidden;
+  box-shadow:9px 9px 0 var(--c);transition:transform .2s,box-shadow .2s;
+  display:flex;flex-direction:column;
+}
+.card:hover{transform:translate(-4px,-4px);box-shadow:14px 14px 0 var(--c)}
+.card .shot{aspect-ratio:16/10;background:var(--c);border-bottom:var(--edge);overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.card .chrome{display:flex;gap:6px;align-items:center;padding:9px 13px;border-bottom:2px solid rgba(20,27,52,.22)}
+.card .chrome i{width:10px;height:10px;border-radius:50%;background:var(--ink);opacity:.32}
+.card .frame{display:grid;place-items:center;padding:clamp(12px,1.6vw,20px);overflow:hidden;min-height:0}
+.card .shot img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;border:2px solid var(--ink);border-radius:8px;background:#fff;transition:transform .4s}
+.card:hover .shot img{transform:scale(1.04)}
+.card .body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card p{font-size:.95rem;opacity:.82;max-width:none}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:8px}
+.tags b{font-weight:700;font-size:.8125rem;letter-spacing:.06em;text-transform:uppercase;border:2px solid var(--ink);border-radius:999px;padding:5px 12px}
+
+/* design section */
+.s-design{background:var(--sun)}
+.dcard{background:var(--paper);border:var(--edge);border-radius:var(--r);padding:16px;box-shadow:9px 9px 0 var(--ink);transition:transform .2s}
+.dcard:hover{transform:translateY(-5px)}
+.dcard .pic{border:2.5px solid var(--ink);overflow:hidden;background:var(--c);border-radius:38% 62% 55% 45%/48% 42% 58% 52%}
+.dcard .pic img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.dcard h3{margin:20px 4px 8px}
+.dcard p{font-size:.94rem;opacity:.8;margin:0 4px 8px}
+
+/* video */
+.s-video{background:var(--ink);color:var(--paper)}
+.vcard{border:2.5px solid var(--paper);border-radius:var(--r);overflow:hidden;background:#0d1326;display:flex;flex-direction:column}
+.vcard video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#0b1020;display:block;border-bottom:2.5px solid var(--paper)}
+.vcard .body{padding:18px 20px 22px}
+.vcard h3{margin-bottom:7px}
+.vcard p{font-size:.92rem;opacity:.7;max-width:none}
+.vtag{display:block;font-size:.8125rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--c);margin-bottom:7px}
+.vcard.feature{grid-column:1/-1}
+.vcard.feature video{aspect-ratio:2/1}
+.vgrid3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.2vw,30px);margin-top:clamp(20px,2.6vw,32px)}
+.vgrid3 .vcard video{aspect-ratio:4/5}
+
+/* certificates */
+.cert{background:var(--paper);border:var(--edge);border-radius:18px;padding:14px;box-shadow:6px 6px 0 var(--c);transition:transform .2s}
+.cert:hover{transform:rotate(0deg) translateY(-6px)}
+.cert img{border:2px solid var(--ink);border-radius:10px;aspect-ratio:4/3;object-fit:cover;width:100%;background:#fff}
+.cert h3{font-size:1.02rem;margin:14px 2px 4px}
+.cert .meta{opacity:.5;margin:0 2px}
+
+/* ---- client case study + strips ---- */
+.client{background:var(--paper);border:var(--edge);border-radius:var(--r);padding:clamp(20px,2.6vw,32px);box-shadow:10px 10px 0 var(--ink);margin-bottom:clamp(30px,4vw,50px)}
+.client-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-bottom:20px;border-bottom:2.5px solid var(--ink)}
+.client-head h3{font-size:clamp(1.5rem,2.8vw,2.1rem);font-weight:800}
+.client-head p{font-size:.98rem;opacity:.8;margin-top:9px;max-width:60ch}
+.count{background:var(--mint);border:var(--edge);border-radius:999px;padding:9px 17px;font-weight:800;font-size:.9rem;white-space:nowrap;box-shadow:3px 3px 0 var(--ink)}
+.strip-head{display:flex;align-items:center;gap:12px;margin:26px 0 14px}
+.strip-head b{font-weight:800;font-size:1.05rem;letter-spacing:-.02em}
+.strip-head i{font-style:normal;font-size:.8125rem;font-weight:700;opacity:.55;letter-spacing:.09em;text-transform:uppercase}
+.strip-nav{margin-left:auto;display:flex;gap:8px}
+.strip-nav button{width:42px;height:42px;border:2.5px solid var(--ink);border-radius:50%;background:var(--paper);font-weight:800;font-size:1.25rem;line-height:0;display:flex;align-items:center;justify-content:center;transition:transform .15s,background .15s}
+.strip-nav button:hover{background:var(--sun);transform:translateY(-2px)}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 4px 14px;scrollbar-width:thin;scrollbar-color:var(--ink) transparent;overscroll-behavior-x:contain}
+.strip::-webkit-scrollbar{height:9px}
+.strip::-webkit-scrollbar-track{background:rgba(20,27,52,.08);border-radius:999px}
+.strip::-webkit-scrollbar-thumb{background:var(--ink);border-radius:999px}
+.tile{flex:0 0 clamp(148px,19vw,206px);scroll-snap-align:start;background:var(--paper);border:2.5px solid var(--ink);border-radius:16px;overflow:hidden;text-align:left;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s}
+.tile:hover{transform:translateY(-5px);box-shadow:0 8px 0 var(--ink)}
+.tile img{width:100%;display:block;object-fit:cover;border-bottom:2.5px solid var(--ink);background:#fff}
+.strip[data-ratio="1"] .tile img{aspect-ratio:1/1}
+.strip[data-ratio="45"] .tile img{aspect-ratio:4/5}
+.tile b{display:block;font-size:.9rem;font-weight:700;padding:11px 12px 13px;letter-spacing:-.01em;line-height:1.25}
+.dcard.wide{grid-column:1/-1;display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(18px,2.4vw,32px);align-items:center}
+.dcard.wide .pic{margin:0}
+.dcard.wide h3{margin-top:0}
+
+/* ---- lightbox ---- */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(20,27,52,.94);display:flex;align-items:center;justify-content:center;padding:clamp(16px,4vw,44px)}
+.lb[hidden]{display:none}
+.lb figure{display:flex;flex-direction:column;align-items:center;gap:15px;max-width:min(94vw,880px)}
+.lb img{max-width:100%;max-height:calc(100vh - 210px);object-fit:contain;border:3px solid var(--paper);border-radius:14px;background:#fff}
+.lb figcaption{color:var(--paper);text-align:center;max-width:56ch}
+.lb figcaption b{display:block;font-size:1.15rem;font-weight:800;letter-spacing:-.02em}
+.lb figcaption span{display:block;font-size:.94rem;opacity:.74;margin-top:5px}
+.lb figcaption em{display:block;font-style:normal;font-size:.8125rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.5;margin-top:9px}
+.lb-btn{position:absolute;background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:50%;width:52px;height:52px;font-size:1.5rem;font-weight:800;line-height:0;display:flex;align-items:center;justify-content:center;transition:transform .15s,background .15s}
+.lb-btn:hover{background:var(--sun);transform:scale(1.06)}
+.lb-x{top:clamp(14px,3vw,26px);right:clamp(14px,3vw,26px);font-size:1.2rem}
+.lb-prev{left:clamp(10px,2.5vw,26px);top:50%;margin-top:-26px}
+.lb-next{right:clamp(10px,2.5vw,26px);top:50%;margin-top:-26px}
+
+/* ============ CONTACT ============ */
+.s-contact{background:var(--coral)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,5vw,70px);align-items:start}
+.big-links{margin-top:34px;display:flex;flex-direction:column;gap:2px}
+.big-links a,.big-links span{
+  display:flex;align-items:center;gap:14px;padding:15px 0;border-bottom:2.5px solid rgba(20,27,52,.28);
+  font-size:clamp(1.05rem,2.1vw,1.5rem);font-weight:700;letter-spacing:-.02em;word-break:break-word;
+}
+.big-links a{transition:padding-left .2s}
+.big-links a:hover{padding-left:12px}
+.big-links em{font-style:normal;font-size:.8125rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;opacity:.62;min-width:88px;flex:none}
+.form{background:var(--paper);border:var(--edge);border-radius:var(--r);padding:clamp(22px,3vw,32px);box-shadow:10px 10px 0 var(--ink)}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:700;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:7px;opacity:.65}
+.field input,.field textarea{
+  width:100%;font:inherit;font-size:1rem;padding:13px 15px;border:2.5px solid var(--ink);
+  border-radius:14px;background:var(--paper);color:var(--ink);
+}
+.field textarea{min-height:118px;resize:vertical}
+.field input:focus,.field textarea:focus{outline:none;box-shadow:0 0 0 3px var(--sun)}
+.sent{font-weight:700;font-size:.9rem;margin-top:12px;display:none}
+
+/* ============ FOOTER ============ */
+.foot{background:var(--ink);color:var(--paper);padding:44px 0;text-align:center}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+.foot p{font-size:.9rem;opacity:.6;max-width:none}
+.foot .brand{color:var(--paper);margin:0}
+
+/* ============ REVEAL ============ */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.3,1)}
+.rv.in{opacity:1;transform:none}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:1000px){
+  .navlinks{display:none}
+  .nav-cta{display:none}
+  .burger{display:flex}
+  .hero-grid{grid-template-columns:1fr;gap:8px}
+  .portrait{grid-row:1;width:min(52%,240px);justify-self:end;margin:0 12px 10px 0}
+  .about-grid{grid-template-columns:1fr}
+  .about-photo{width:min(70%,330px)}
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .vcard.feature video{aspect-ratio:16/9}
+  .contact-grid{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+  .grid-2,.grid-4,.bars,.crew,.vgrid3{grid-template-columns:1fr}
+  .vcard.feature video{aspect-ratio:16/9}
+  .dcard.wide{grid-template-columns:1fr}
+  .client{box-shadow:6px 6px 0 var(--ink)}
+  .lb img{max-height:calc(100vh - 240px)}
+  .lb-btn{width:46px;height:46px}
+  .lb-prev{left:6px}.lb-next{right:6px}
+  .track{flex-direction:column}
+  .playhead{display:none}
+  .reel-hint{display:none}
+  .card{box-shadow:6px 6px 0 var(--c)}
+  .obj.hide-s{display:none}
+  .foot .wrap{justify-content:center;text-align:center}
+  .crew-card{align-items:flex-start}
+  .form{box-shadow:6px 6px 0 var(--ink)}
+  .big-links a,.big-links span{flex-wrap:wrap;gap:4px 12px}
+  .big-links em{min-width:100%}
+}
+@media(max-width:400px){
+  .wrap{padding:0 18px}
+  .tag{font-size:.82rem;padding:7px 14px;flex-wrap:wrap}
+  .btn{padding:14px 22px;font-size:.95rem}
+  .btns{gap:10px}
+  .navbar{padding:6px 6px 6px 14px}
+  .brand{font-size:.98rem}
+  .crew-card img{width:74px;height:74px}
+  .card,.dcard,.cert,.form{border-radius:20px}
+}
+@media(max-height:520px) and (orientation:landscape){
+  .hero{padding-top:110px}
+  .menu{justify-content:flex-start;padding-top:88px;overflow-y:auto}
+  .menu a{font-size:1.7rem}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="navbar">
+    <a href="#top" class="brand"><span class="dot"></span>USMAN</a>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#web">Web</a>
+      <a href="#design">Design</a>
+      <a href="#video">Video</a>
+    </div>
+    <a href="#contact" class="nav-cta">Hire me</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span></button>
+  </div>
+</nav>
+<div class="menu" id="menu">
+  <a href="#about">About <span>01</span></a>
+  <a href="#skills">Skills <span>02</span></a>
+  <a href="#web">Web work <span>03</span></a>
+  <a href="#design">Design <span>04</span></a>
+  <a href="#video">Video <span>05</span></a>
+  <a href="#contact">Contact <span>06</span></a>
+</div>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="obj b1 hide-s" style="top:20%;left:4%">
+    <svg width="74" height="30" viewBox="0 0 74 30" aria-hidden="true"><path d="M2 18C8 4 15 4 21 18s13 12 19-2 13-12 19 2 12 10 13 4" fill="none" stroke="#141B34" stroke-width="4" stroke-linecap="round"/></svg>
+  </div>
+  <div class="obj b3 hide-s" style="top:12%;right:8%">
+    <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><path d="M23 0c2 12 9 21 23 23-14 2-21 11-23 23-2-12-9-21-23-23 14-2 21-11 23-23z" fill="#FFCE2B" stroke="#141B34" stroke-width="2.5"/></svg>
+  </div>
+  <div class="obj b2 hide-s" style="bottom:24%;right:3%">
+    <svg width="66" height="34" viewBox="0 0 66 34" aria-hidden="true"><path d="M2 32a31 31 0 0 1 62 0" fill="none" stroke="#0FC1A1" stroke-width="9" stroke-linecap="round"/></svg>
+  </div>
+
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="tag"><i></i>Muhammad Usman · Lahore, PK</span>
+        <h1>I turn ideas<br>into <span class="swap" id="swapWord">REELS.</span></h1>
+        <p class="lead">Video editor, web developer and graphic designer. I cut the footage, build the site, and design everything in between — so a brand lands the same way everywhere.</p>
+        <div class="btns">
+          <a href="#web" class="btn fill">See the work</a>
+          <a href="#contact" class="btn ghost">Start a project</a>
+        </div>
+      </div>
+      <div class="portrait">
+        <div class="frame"><img src="assets/usman.webp" alt="Muhammad Usman"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- signature: editor timeline -->
+  <div class="reel">
+    <div class="reel-bar">
+      <span class="tc" id="tc">00:00:00:00</span>
+      <span class="meta">timeline · what I make</span>
+      <span class="reel-hint">tap a clip →</span>
+    </div>
+    <div class="track" id="track" role="tablist" aria-label="What Usman makes">
+      <button class="clip" role="tab" aria-selected="true" style="--c:var(--coral);flex:1.35" data-word="REELS." data-accent="#FF5D3B" data-go="#video">
+        <span class="cd">00:00 — 00:42</span><span class="ct">Video edits &amp; ads</span>
+      </button>
+      <button class="clip" role="tab" aria-selected="false" style="--c:var(--mint);flex:1" data-word="SITES." data-accent="#0FC1A1" data-go="#web">
+        <span class="cd">00:42 — 01:14</span><span class="ct">Websites &amp; dashboards</span>
+      </button>
+      <button class="clip" role="tab" aria-selected="false" style="--c:var(--sky);flex:1.15" data-word="POSTS." data-accent="#3D6EFF" data-go="#design">
+        <span class="cd">01:14 — 01:53</span><span class="ct">Brand &amp; social design</span>
+      </button>
+      <div class="playhead" id="playhead" style="left:60px"></div>
+    </div>
+  </div>
+</header>
+
+<!-- RIBBON -->
+<div class="ribbon">
+  <div class="rtrack" id="rtrack">
+    <span>Pacing</span><span>Sound design</span><span>Motion graphics</span><span>Responsive builds</span><span>Brand systems</span><span>Retention edits</span>
+    <span>Pacing</span><span>Sound design</span><span>Motion graphics</span><span>Responsive builds</span><span>Brand systems</span><span>Retention edits</span>
+  </div>
+</div>
+
+<div class="wave" style="--from:var(--paper);--to:var(--mint)">
+  <svg viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
+    <path class="w-back" d="M0,52C220,104 430,4 700,44C960,82 1220,14 1440,58L1440,110L0,110Z"/>
+    <path class="w-front" d="M0,74C240,28 460,110 720,66C980,24 1210,96 1440,54L1440,110L0,110Z"/>
+  </svg>
+</div>
+
+<!-- ABOUT -->
+<section class="sec s-about" id="about">
+  <div class="obj b1 hide-s" style="top:8%;right:6%">
+    <svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23" fill="none" stroke="#141B34" stroke-width="3" stroke-dasharray="7 9"/></svg>
+  </div>
+  <div class="wrap">
+    <div class="about-grid rv">
+      <div class="about-photo">
+        <div class="frame"><img src="assets/usman.webp" alt="Usman at work"></div>
+      </div>
+      <div class="about-copy">
+        <h2>Three crafts,<br>one job: <span class="underline">attention<svg viewBox="0 0 200 12" preserveAspectRatio="none"><path d="M4 8C50 2 150 2 196 7"/></svg></span></h2>
+        <p style="margin-top:26px">I spent five months inside a fast-moving agency editing video, building sites and designing brand assets — usually all three in the same week. Tight deadlines taught me to finish, not fuss.</p>
+        <p>Editing is the core. Pacing, sound design, clean transitions and motion graphics decide whether someone watches past the third second. The web and design work sits around that, so the brand shows up the same everywhere it lands.</p>
+        <div class="chips">
+          <span class="chip">5 months agency work</span>
+          <span class="chip">Lahore, Pakistan</span>
+          <span class="chip hot">Open for freelance</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="crew rv">
+      <div class="crew-card">
+        <img src="assets/sehrish.webp" loading="lazy" decoding="async" alt="Sehrish Ameer">
+        <div>
+          <h3>Sehrish Ameer</h3>
+          <div class="role">Marketing manager</div>
+          <p>Strategy and brand management — she decides where the work needs to land.</p>
+        </div>
+      </div>
+      <div class="crew-card">
+        <img src="assets/iqra.webp" loading="lazy" decoding="async" alt="Iqra Asghar">
+        <div>
+          <h3>Iqra Asghar</h3>
+          <div class="role">Web developer</div>
+          <p>Builds modern, responsive front-ends. My go-to on bigger site jobs.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wave" style="--from:var(--mint);--to:var(--ink)">
+  <svg viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
+    <path class="w-back" d="M0,60C260,10 470,102 740,58C990,18 1210,96 1440,46L1440,110L0,110Z"/>
+    <path class="w-front" d="M0,44C230,96 450,6 720,50C970,90 1200,20 1440,68L1440,110L0,110Z"/>
+  </svg>
+</div>
+
+<!-- SKILLS -->
+<section class="sec s-skills" id="skills">
+  <div class="obj b1 hide-s" style="top:14%;right:6%">
+    <svg width="88" height="34" viewBox="0 0 88 34" aria-hidden="true"><path d="M3 20C10 5 18 5 25 20s15 15 22 0 15-15 22 0 12 11 16 6" fill="none" stroke="#FFCE2B" stroke-width="4.5" stroke-linecap="round"/></svg>
+  </div>
+  <div class="obj b3 hide-s" style="bottom:12%;left:4%">
+    <svg width="50" height="50" viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="22" fill="none" stroke="#0FC1A1" stroke-width="3" stroke-dasharray="6 10"/></svg>
+  </div>
+  <div class="wrap">
+    <div class="head rv">
+      <h2>The stack I'm quick with</h2>
+      <p>Front-end first, enough back-end to ship the whole thing without waiting on anyone.</p>
+    </div>
+    <div class="bars rv" id="bars">
+      <div><div class="bar-top"><b>HTML5</b><i>90</i></div><div class="bar" style="--c:var(--coral)"><span data-w="90"></span></div></div>
+      <div><div class="bar-top"><b>CSS3</b><i>85</i></div><div class="bar" style="--c:var(--sun)"><span data-w="85"></span></div></div>
+      <div><div class="bar-top"><b>JavaScript</b><i>80</i></div><div class="bar" style="--c:var(--mint)"><span data-w="80"></span></div></div>
+      <div><div class="bar-top"><b>React</b><i>75</i></div><div class="bar" style="--c:var(--sky)"><span data-w="75"></span></div></div>
+      <div><div class="bar-top"><b>Node.js</b><i>70</i></div><div class="bar" style="--c:var(--lilac)"><span data-w="70"></span></div></div>
+      <div><div class="bar-top"><b>Databases</b><i>75</i></div><div class="bar" style="--c:var(--coral)"><span data-w="75"></span></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="wave" style="--from:var(--ink);--to:var(--paper)">
+  <svg viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
+    <path class="w-back" d="M0,50C250,100 480,8 730,50C980,92 1210,16 1440,62L1440,110L0,110Z"/>
+    <path class="w-front" d="M0,70C220,24 470,104 720,60C960,18 1220,92 1440,48L1440,110L0,110Z"/>
+  </svg>
+</div>
+
+<!-- WEB WORK -->
+<section class="sec" id="web">
+  <div class="obj b2 hide-s" style="top:9%;right:5%">
+    <svg width="60" height="60" viewBox="0 0 60 60" aria-hidden="true"><path d="M4 56V30C4 15 16 4 31 4h25" fill="none" stroke="#3D6EFF" stroke-width="8" stroke-linecap="round"/></svg>
+  </div>
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Sites I've <span class="underline" style="--accent:var(--sky)">shipped<svg viewBox="0 0 200 12" preserveAspectRatio="none"><path d="M4 8C50 2 150 2 196 7"/></svg></span></h2>
+      <p>Built from scratch, responsive down to a phone, and fast enough that nobody bounces.</p>
+    </div>
+    <div class="grid-2 rv">
+      <article class="card" style="--c:var(--coral)">
+        <div class="shot"><span class="chrome"><i></i><i></i><i></i></span><span class="frame"><img src="assets/work-ecommerce.webp" loading="lazy" decoding="async" alt="E-commerce website interface"></span></div>
+        <div class="body">
+          <h3>E-commerce storefront</h3>
+          <p>A full shopping flow — browse, filter, cart, checkout — with motion that guides instead of showing off.</p>
+          <div class="tags"><b>HTML</b><b>CSS</b><b>JavaScript</b></div>
+        </div>
+      </article>
+      <article class="card" style="--c:var(--mint)">
+        <div class="shot"><span class="chrome"><i></i><i></i><i></i></span><span class="frame"><img src="assets/work-dashboard.webp" loading="lazy" decoding="async" alt="Portfolio dashboard interface"></span></div>
+        <div class="body">
+          <h3>Portfolio dashboard</h3>
+          <p>Live data visualisation and analytics in one screen, so the numbers read at a glance.</p>
+          <div class="tags"><b>React</b><b>Node.js</b><b>API</b></div>
+        </div>
+      </article>
+      <article class="card" style="--c:var(--sun)">
+        <div class="shot"><span class="chrome"><i></i><i></i><i></i></span><span class="frame"><img src="assets/work-landing.webp" loading="lazy" decoding="async" alt="Mobile app landing page"></span></div>
+        <div class="body">
+          <h3>Mobile app landing page</h3>
+          <p>A single-screen pitch for an app launch. Scroll-triggered animation carries the story to the download button.</p>
+          <div class="tags"><b>HTML5</b><b>CSS3</b><b>Animation</b></div>
+        </div>
+      </article>
+      <article class="card" style="--c:var(--sky)">
+        <div class="shot"><span class="chrome"><i></i><i></i><i></i></span><span class="frame"><img src="assets/work-ai-tasks.webp" loading="lazy" decoding="async" alt="Task management system dashboard"></span></div>
+        <div class="body">
+          <h3>Task management system</h3>
+          <p>Assign work, set deadlines and move tasks from submitted to in progress. Owners, subjects and status on one board.</p>
+          <div class="tags"><b>Full stack</b><b>Database</b><b>Auth</b></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="wave" style="--from:var(--paper);--to:var(--sun)">
+  <svg viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
+    <path class="w-back" d="M0,58C240,8 460,100 720,56C980,12 1200,94 1440,50L1440,110L0,110Z"/>
+    <path class="w-front" d="M0,46C260,98 480,10 740,54C990,94 1220,22 1440,66L1440,110L0,110Z"/>
+  </svg>
+</div>
+
+<!-- DESIGN -->
+<section class="sec s-design" id="design">
+  <div class="obj b1 hide-s" style="bottom:8%;left:3%">
+    <svg width="58" height="58" viewBox="0 0 58 58" aria-hidden="true"><path d="M29 3l7 17 18 2-13 12 4 18-16-9-16 9 4-18L4 22l18-2z" fill="#FF5D3B" stroke="#141B34" stroke-width="3" stroke-linejoin="round"/></svg>
+  </div>
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Design that carries the brand</h2>
+      <p>Identity suites, campaign posts and seasonal assets — built on a grid so every piece still looks related six months later.</p>
+    </div>
+
+    <div class="client rv">
+      <div class="client-head">
+        <div>
+          <h3>Inovexatech</h3>
+          <p>Software house in Lahore. A full service series plus campaign and culture posts, all running on one layout system, one type hierarchy and one palette.</p>
+        </div>
+        <span class="count">17 pieces</span>
+      </div>
+
+      <div class="strip-head">
+        <b>Service series</b><i>11 posts</i>
+        <div class="strip-nav"><button type="button" data-scroll="-1" aria-label="Scroll service posts left">‹</button><button type="button" data-scroll="1" aria-label="Scroll service posts right">›</button></div>
+      </div>
+      <div class="strip" data-ratio="1" tabindex="0" role="group" aria-label="Inovexatech service series">
+        <button class="tile" data-full="assets/design/inovexatech/full/web-development.webp" data-title="Web development" data-note="Build a website that works for your business" data-client="Inovexatech">
+          <img src="assets/design/inovexatech/thumb/web-development.webp" alt="Web development — Inovexatech" loading="lazy" decoding="async">
+          <b>Web development</b>
+        </button>
+        <button class="tile" data-full="assets/design/inovexatech/full/custom-web-apps.webp" data-title="Custom web applications" data-note="Complex workflows turned into intuitive platforms" data-client="Inovexatech">
+          <img src="assets/design/inovexatech/thumb/custom-web-apps.webp" alt="Custom web applications — Inovexatech" loading="lazy" decoding="async">
+          <b>Custom web applications</b>
+        </button>
+        <button class="tile" data-full="assets/design/inovexatech/full/full-stack.webp" data-title="Full stack development" data-note="Frontend brilliance to robust backend infrastructure" data-client="Inovexatech">
+          <img src="assets/design/inovexatech/thumb/full-stack.webp" alt="Full stack development — Inovexatech" loading="lazy" decoding="async">
+          <b>Full stack development</b>
+        </button>
+        <button class="tile" data-full="assets/design/inovexatech/full/nodejs.webp" data-title="Node.js development" data-note="Custom APIs, real-time apps, backend refactoring" data-client="Inovexatech">
+          <img src="assets/design/inovexatech/thumb/nodejs.webp" alt="Node.js development — Inovexatech" loading="lazy" decoding="async">
+          <b>Node.js development</b>
+        </button>
+        <button class="tile" data-full="assets/design/inovexatech/full/php.webp" data-title="PHP development" data-note="Laravel and CodeIgniter builds, tailored backends" data-client="Inovexatech">
+          <img src="assets/design/inovexatech/thumb/php.webp" alt="PHP development — Inovexatech" loading="lazy" decoding="async">
+          <b>PHP development</b>
+        </button>
+        <button class="tile" data-full="assets/design/inovexatech/full/react-native.webp" data-title="React Native apps" data-note="Cross-platform, native quality, faster to market" data-client="Inovexatech">
+          <img src="assets/design/inovexatech/thumb/react-native.webp" alt="React Native apps — Inovexatech" loading="lazy" decoding="async">
+          <b>React Native apps</b>
+        </button>
+        <button class="tile" data-full="assets/design/inovexatech/full/saas.webp" data-title="SaaS applications" data-note="Multi-tenant architecture with subscription and billing" data-client="Inovexatech">
+          <img src="assets/design/inovexatech/thumb/saas.webp" alt="SaaS applications — Inovexatech" loading="lazy" decoding="async">
+          <b>SaaS applications</b>
+        </button>
+        <button class="tile" data-full="assets/design/inovexatech/full/shopify.webp" data-title="Shopify development" data-note="Custom themes, app integration, premium storefronts" data-client="Inovexatech">
+          <img src="assets/design/inovexatech/thumb/shopify.webp" alt="Shopify development — Inovexatech" loading="lazy" decoding="async">
+          <b>Shopify development</b>
+        </button>
+        <button class="tile" data-full="assets/design/inovexatech/full/vuejs.webp" data-title="Vue.js development" data-note="Fast, reactive, component-based interfaces" data-client="Inovexatech">
+          <img src="assets/design/inovexatech/thumb/vuejs.webp" alt="Vue.js development — Inovexatech" loading="lazy" decoding="async">
+          <b>Vue.js development</b>
+        </button>
+        <button class="tile" data-full="assets/design/inovexatech/full/woocommerce.webp" data-title="WooCommerce development" data-note="Store design, secure payments, inventory control" data-client="Inovexatech">
+          <img src="assets/design/inovexatech/thumb/woocommerce.webp" alt="WooCommerce development — Inovexatech" loading="lazy" decoding="async">
+          <b>WooCommerce development</b>
+        </button>
+        <button class="tile" data-full="assets/design/inovexatech/full/wordpress.webp" data-title="WordPress development" data-note="Custom design with speed and SEO optimisation" data-client="Inovexatech">
+          <img src="assets/design/inovexatech/thumb/wordpress.webp" alt="WordPress development — Inovexatech" loading="lazy" decoding="async">
+          <b>WordPress development</b>
+        </button>
+      </div>
+
+      <div class="strip-head">
+        <b>Campaign &amp; culture</b><i>6 posts</i>
+        <div class="strip-nav"><button type="button" data-scroll="-1" aria-label="Scroll campaign posts left">‹</button><button type="button" data-scroll="1" aria-label="Scroll campaign posts right">›</button></div>
+      </div>
+      <div class="strip" data-ratio="45" tabindex="0" role="group" aria-label="Inovexatech campaign posts">
+        <button class="tile" data-full="assets/design/inovexatech/full/eid-al-adha.webp" data-title="Eid al-Adha" data-note="Festive greeting posted to the company channels" data-client="Inovexatech">
+          <img src="assets/design/inovexatech/thumb/eid-al-adha.webp" alt="Eid al-Adha — Inovexatech" loading="lazy" decoding="async">
+          <b>Eid al-Adha</b>
+        </button>
+        <button class="tile" data-full="assets/design/inovexatech/full/jumma-mubarak.webp" data-title="Jumma Mubarak" data-note="Weekly community post" data-client="Inovexatech">
+          <img src="assets/design/inovexatech/thumb/jumma-mubarak.webp" alt="Jumma Mubarak — Inovexatech" loading="lazy" decoding="async">
+          <b>Jumma Mubarak</b>
+        </button>
+        <button class="tile" data-full="assets/design/inovexatech/full/labour-day.webp" data-title="Labour Day" data-note="Honouring the hands that build" data-client="Inovexatech">
+          <img src="assets/design/inovexatech/thumb/labour-day.webp" alt="Labour Day — Inovexatech" loading="lazy" decoding="async">
+          <b>Labour Day</b>
+        </button>
+        <button class="tile" data-full="assets/design/inovexatech/full/hiring-designer.webp" data-title="We're hiring" data-note="Open role: graphic designer and video editor" data-client="Inovexatech">
+          <img src="assets/design/inovexatech/thumb/hiring-designer.webp" alt="We're hiring — Inovexatech" loading="lazy" decoding="async">
+          <b>We're hiring</b>
+        </button>
+        <button class="tile" data-full="assets/design/inovexatech/full/team-intro.webp" data-title="Meet the team" data-note="Team introduction across social and press" data-client="Inovexatech">
+          <img src="assets/design/inovexatech/thumb/team-intro.webp" alt="Meet the team — Inovexatech" loading="lazy" decoding="async">
+          <b>Meet the team</b>
+        </button>
+        <button class="tile" data-full="assets/design/inovexatech/full/welcome.webp" data-title="Welcome post" data-note="Onboarding announcement for new clients" data-client="Inovexatech">
+          <img src="assets/design/inovexatech/thumb/welcome.webp" alt="Welcome post — Inovexatech" loading="lazy" decoding="async">
+          <b>Welcome post</b>
+        </button>
+      </div>
+    </div>
+
+    <div class="client rv">
+      <div class="client-head">
+        <div>
+          <h3>DeepCiphers</h3>
+          <p>Tech company. Seasonal greetings plus a run of team-welcome announcements — one card format reused for every new hire, so the feed reads as a series instead of eight unrelated posts.</p>
+        </div>
+        <span class="count">8 pieces</span>
+      </div>
+      <div class="strip-head">
+        <b>Campaign &amp; team</b><i>8 posts</i>
+        <div class="strip-nav"><button type="button" data-scroll="-1" aria-label="Scroll DeepCiphers posts left">&#8249;</button><button type="button" data-scroll="1" aria-label="Scroll DeepCiphers posts right">&#8250;</button></div>
+      </div>
+      <div class="strip" data-ratio="1" tabindex="0" role="group" aria-label="DeepCiphers designs">
+        <button class="tile" data-full="assets/design/deepciphers/full/chaand-raat.webp" data-title="Chaand Raat" data-note="Eid-eve greeting in green and gold" data-client="DeepCiphers">
+          <img src="assets/design/deepciphers/thumb/chaand-raat.webp" alt="Chaand Raat — DeepCiphers" loading="lazy" decoding="async">
+          <b>Chaand Raat</b>
+        </button>
+        <button class="tile" data-full="assets/design/deepciphers/full/labour-day.webp" data-title="Labour Day" data-note="Labour Day greetings from DeepCiphers" data-client="DeepCiphers">
+          <img src="assets/design/deepciphers/thumb/labour-day.webp" alt="Labour Day — DeepCiphers" loading="lazy" decoding="async">
+          <b>Labour Day</b>
+        </button>
+        <button class="tile" data-full="assets/design/deepciphers/full/welcome-asghar.webp" data-title="Welcome — Asghar" data-note="Co-founder announcement" data-client="DeepCiphers">
+          <img src="assets/design/deepciphers/thumb/welcome-asghar.webp" alt="Welcome — Asghar — DeepCiphers" loading="lazy" decoding="async">
+          <b>Welcome — Asghar</b>
+        </button>
+        <button class="tile" data-full="assets/design/deepciphers/full/welcome-humair.webp" data-title="Welcome — Humair Riaz" data-note="Co-founder and CFO announcement" data-client="DeepCiphers">
+          <img src="assets/design/deepciphers/thumb/welcome-humair.webp" alt="Welcome — Humair Riaz — DeepCiphers" loading="lazy" decoding="async">
+          <b>Welcome — Humair Riaz</b>
+        </button>
+        <button class="tile" data-full="assets/design/deepciphers/full/welcome-areeba.webp" data-title="Welcome — Areeba Sajid" data-note="Marketing head announcement" data-client="DeepCiphers">
+          <img src="assets/design/deepciphers/thumb/welcome-areeba.webp" alt="Welcome — Areeba Sajid — DeepCiphers" loading="lazy" decoding="async">
+          <b>Welcome — Areeba Sajid</b>
+        </button>
+        <button class="tile" data-full="assets/design/deepciphers/full/welcome-graphic-designer.webp" data-title="Welcome — graphic designer" data-note="New designer joins the team" data-client="DeepCiphers">
+          <img src="assets/design/deepciphers/thumb/welcome-graphic-designer.webp" alt="Welcome — graphic designer — DeepCiphers" loading="lazy" decoding="async">
+          <b>Welcome — graphic designer</b>
+        </button>
+        <button class="tile" data-full="assets/design/deepciphers/full/welcome-design-head.webp" data-title="Welcome — design head" data-note="Graphic designer head announcement" data-client="DeepCiphers">
+          <img src="assets/design/deepciphers/thumb/welcome-design-head.webp" alt="Welcome — design head — DeepCiphers" loading="lazy" decoding="async">
+          <b>Welcome — design head</b>
+        </button>
+        <button class="tile" data-full="assets/design/deepciphers/full/welcome-junior-dev.webp" data-title="Welcome — junior developer" data-note="New developer joins the team" data-client="DeepCiphers">
+          <img src="assets/design/deepciphers/thumb/welcome-junior-dev.webp" alt="Welcome — junior developer — DeepCiphers" loading="lazy" decoding="async">
+          <b>Welcome — junior developer</b>
+        </button>
+      </div>
+    </div>
+
+    <div class="client rv">
+      <div class="client-head">
+        <div>
+          <h3>Pasban Builders</h3>
+          <p>Real estate and construction. Architectural type, structural service grids and seasonal creatives, all reusing one system. Their video work sits in the next section.</p>
+        </div>
+        <span class="count">5 pieces</span>
+      </div>
+      <div class="strip-head">
+        <b>Brand &amp; campaign</b><i>5 posts</i>
+        <div class="strip-nav"><button type="button" data-scroll="-1" aria-label="Scroll Pasban posts left">&#8249;</button><button type="button" data-scroll="1" aria-label="Scroll Pasban posts right">&#8250;</button></div>
+      </div>
+      <div class="strip" data-ratio="45" tabindex="0" role="group" aria-label="Pasban Builders designs">
+        <button class="tile" data-full="assets/design/pasban/full/services.webp" data-title="Building services" data-note="Service overview for the construction arm" data-client="Pasban Builders">
+          <img src="assets/design/pasban/thumb/services.webp" alt="Building services — Pasban Builders" loading="lazy" decoding="async">
+          <b>Building services</b>
+        </button>
+        <button class="tile" data-full="assets/design/pasban/full/quality-construction.webp" data-title="Quality construction" data-note="General contracting and lasting value" data-client="Pasban Builders">
+          <img src="assets/design/pasban/thumb/quality-construction.webp" alt="Quality construction — Pasban Builders" loading="lazy" decoding="async">
+          <b>Quality construction</b>
+        </button>
+        <button class="tile" data-full="assets/design/pasban/full/our-team.webp" data-title="Our team" data-note="The construction professionals behind the work" data-client="Pasban Builders">
+          <img src="assets/design/pasban/thumb/our-team.webp" alt="Our team — Pasban Builders" loading="lazy" decoding="async">
+          <b>Our team</b>
+        </button>
+        <button class="tile" data-full="assets/design/pasban/full/build-stronger.webp" data-title="Build stronger" data-note="Brand campaign for pasbanbuilders.com" data-client="Pasban Builders">
+          <img src="assets/design/pasban/thumb/build-stronger.webp" alt="Build stronger — Pasban Builders" loading="lazy" decoding="async">
+          <b>Build stronger</b>
+        </button>
+        <button class="tile" data-full="assets/design/pasban/full/jumma-mubarak.webp" data-title="Jumma Mubarak" data-note="Weekly community post" data-client="Pasban Builders">
+          <img src="assets/design/pasban/thumb/jumma-mubarak.webp" alt="Jumma Mubarak — Pasban Builders" loading="lazy" decoding="async">
+          <b>Jumma Mubarak</b>
+        </button>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<div class="wave" style="--from:var(--sun);--to:var(--ink)">
+  <svg viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
+    <path class="w-back" d="M0,64C230,14 470,98 720,52C970,10 1200,90 1440,44L1440,110L0,110Z"/>
+    <path class="w-front" d="M0,48C250,96 490,8 730,56C980,102 1210,26 1440,70L1440,110L0,110Z"/>
+  </svg>
+</div>
+
+<!-- VIDEO -->
+<section class="sec s-video" id="video">
+  <div class="obj b2 hide-s" style="top:11%;right:5%">
+    <svg width="74" height="38" viewBox="0 0 74 38" aria-hidden="true"><path d="M3 35a34 34 0 0 1 68 0" fill="none" stroke="#FF5D3B" stroke-width="9" stroke-linecap="round"/></svg>
+  </div>
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Work in motion</h2>
+      <p style="opacity:.7">Ads, site coverage and social cuts. Sound on — the mix is half the edit.</p>
+    </div>
+
+    <div class="grid-2 rv">
+      <article class="vcard feature" style="--c:var(--sun)">
+        <video controls preload="none" playsinline poster="assets/poster/pasban-site-reel.webp"><source src="assets/video/pasban-site-reel.mp4" type="video/mp4">Your browser can't play this video. <a href="assets/video/pasban-site-reel.mp4">Download it</a>.</video>
+        <div class="body">
+          <span class="vtag">Pasban Builders</span>
+          <h3>Site progress reel</h3>
+          <p>Forty seconds of build footage cut to carry momentum from foundation to finish.</p>
+        </div>
+      </article>
+      <article class="vcard " style="--c:var(--sun)">
+        <video controls preload="none" playsinline poster="assets/poster/pasban-project-showcase.webp"><source src="assets/video/pasban-project-showcase.mp4" type="video/mp4">Your browser can't play this video. <a href="assets/video/pasban-project-showcase.mp4">Download it</a>.</video>
+        <div class="body">
+          <span class="vtag">Pasban Builders</span>
+          <h3>Project showcase</h3>
+          <p>A tighter cut of completed work, graded warm and paced to the track.</p>
+        </div>
+      </article>
+      <article class="vcard " style="--c:var(--mint)">
+        <video controls preload="none" playsinline poster="assets/poster/deepciphers-teaser.webp"><source src="assets/video/deepciphers-teaser.mp4" type="video/mp4">Your browser can't play this video. <a href="assets/video/deepciphers-teaser.mp4">Download it</a>.</video>
+        <div class="body">
+          <span class="vtag">DeepCiphers</span>
+          <h3>A new force is coming</h3>
+          <p>Five-second teaser for a hiring announcement. Built to stop a scroll, not explain anything.</p>
+        </div>
+      </article>
+      <article class="vcard " style="--c:var(--coral)">
+        <video controls preload="none" playsinline poster="assets/poster/lahore-minute.webp"><source src="assets/video/lahore-minute.mp4" type="video/mp4"><source src="https://soft-salamander-3a1948.netlify.app/min.mp4" type="video/mp4">Your browser can't play this video. <a href="assets/video/lahore-minute.mp4">Download it</a>.</video>
+        <div class="body">
+          <span class="vtag">Personal work</span>
+          <h3>Lahore, in a minute</h3>
+          <p>A personal city cut. Colour grade and sound design doing the heavy lifting.</p>
+        </div>
+      </article>
+      <article class="vcard " style="--c:var(--sky)">
+        <video controls preload="none" playsinline poster="assets/poster/innovation-fest.webp"><source src="assets/video/innovation-fest.mp4" type="video/mp4"><source src="https://soft-salamander-3a1948.netlify.app/university%20video.mp4" type="video/mp4">Your browser can't play this video. <a href="assets/video/innovation-fest.mp4">Download it</a>.</video>
+        <div class="body">
+          <span class="vtag">University</span>
+          <h3>Innovation Fest 2026</h3>
+          <p>Event coverage for Superior University Lahore, cut same-week for social.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="vgrid3 rv">
+      <article class="vcard " style="--c:var(--sun)">
+        <video controls preload="none" playsinline poster="assets/poster/pasban-brand-film.webp"><source src="assets/video/pasban-brand-film.mp4" type="video/mp4">Your browser can't play this video. <a href="assets/video/pasban-brand-film.mp4">Download it</a>.</video>
+        <div class="body">
+          <span class="vtag">Pasban Builders</span>
+          <h3>Brand film</h3>
+          <p>The long one. Two minutes of vertical footage carrying the full Pasban story.</p>
+        </div>
+      </article>
+      <article class="vcard " style="--c:var(--sun)">
+        <video controls preload="none" playsinline poster="assets/poster/pasban-architecture.webp"><source src="assets/video/pasban-architecture.mp4" type="video/mp4">Your browser can't play this video. <a href="assets/video/pasban-architecture.mp4">Download it</a>.</video>
+        <div class="body">
+          <span class="vtag">Pasban Builders</span>
+          <h3>Architecture &amp; design</h3>
+          <p>Vertical cut built around the drawings and the finished elevations.</p>
+        </div>
+      </article>
+      <article class="vcard " style="--c:var(--sun)">
+        <video controls preload="none" playsinline poster="assets/poster/pasban-services-ad.webp"><source src="assets/video/pasban-services-ad.mp4" type="video/mp4">Your browser can't play this video. <a href="assets/video/pasban-services-ad.mp4">Download it</a>.</video>
+        <div class="body">
+          <span class="vtag">Pasban Builders</span>
+          <h3>Services ad</h3>
+          <p>Five seconds: build with excellence, 100+ projects, 37 years. Static design animated into an ad.</p>
+        </div>
+      </article>
+    </div>
+
+    <!-- ============================================================
+         UNLABELLED CUT — the WhatsApp video. I could not identify it
+         (watermark reads something like "LE.P", no other text).
+         The file and poster are already in the zip and ready to go.
+         To publish it: delete this comment wrapper, then fix the
+         title and the description below.
+         ============================================================
+      <article class="vcard " style="--c:var(--coral)">
+        <video controls preload="none" playsinline poster="assets/poster/unlabelled-cut.webp"><source src="assets/video/unlabelled-cut.mp4" type="video/mp4">Your browser can't play this video. <a href="assets/video/unlabelled-cut.mp4">Download it</a>.</video>
+        <div class="body">
+          <span class="vtag">Personal work</span>
+          <h3>TITLE GOES HERE</h3>
+          <p>One line about this edit.</p>
+        </div>
+      </article>
+    -->
+  </div>
+</section>
+
+<div class="wave" style="--from:var(--ink);--to:var(--paper)">
+  <svg viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
+    <path class="w-back" d="M0,54C240,102 470,10 720,52C980,96 1210,18 1440,60L1440,110L0,110Z"/>
+    <path class="w-front" d="M0,72C230,26 480,102 730,58C980,16 1200,88 1440,50L1440,110L0,110Z"/>
+  </svg>
+</div>
+
+<!-- CERTIFICATES -->
+<section class="sec" id="certs">
+  <div class="obj b1 hide-s" style="top:16%;right:5%">
+    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 2v40M2 22h40" stroke="#0FC1A1" stroke-width="6" stroke-linecap="round"/></svg>
+  </div>
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Paper trail</h2>
+      <p>Course work and certifications picked up alongside client jobs.</p>
+    </div>
+    <div class="grid-4 rv">
+      <article class="cert" style="--c:var(--coral);transform:rotate(-1.4deg)">
+        <img src="assets/cert-coderithm.webp" loading="lazy" decoding="async" alt="Coderithm certificate of contribution">
+        <h3>LinkedIn Optimization 2.0</h3><div class="meta">Coderithm · contribution</div>
+      </article>
+      <article class="cert" style="--c:var(--mint);transform:rotate(1.2deg)">
+        <img src="assets/cert-cpp.webp" loading="lazy" decoding="async" alt="Introduction to C++ certificate from Sololearn">
+        <h3>Introduction to C++</h3><div class="meta">Sololearn</div>
+      </article>
+      <article class="cert" style="--c:var(--sky);transform:rotate(-1deg)">
+        <img src="assets/cert-genai.webp" loading="lazy" decoding="async" alt="Generative AI for Beginners certificate">
+        <h3>Generative AI for Beginners</h3><div class="meta">Simplilearn SkillUp</div>
+      </article>
+      <article class="cert" style="--c:var(--sun);transform:rotate(1.6deg)">
+        <img src="assets/cert-webdev.webp" loading="lazy" decoding="async" alt="Introduction to HTML certificate from Sololearn">
+        <h3>Introduction to HTML</h3><div class="meta">Sololearn</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="wave" style="--from:var(--paper);--to:var(--coral)">
+  <svg viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
+    <path class="w-back" d="M0,56C250,6 470,96 720,54C970,14 1220,92 1440,48L1440,110L0,110Z"/>
+    <path class="w-front" d="M0,42C230,94 480,4 730,50C990,94 1210,24 1440,64L1440,110L0,110Z"/>
+  </svg>
+</div>
+
+<!-- CONTACT -->
+<section class="sec s-contact" id="contact">
+  <div class="obj b3 hide-s" style="top:12%;right:6%">
+    <svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><path d="M27 0c2 14 11 25 27 27-16 2-25 13-27 27-2-14-11-25-27-27 16-2 25-13 27-27z" fill="#FFCE2B" stroke="#141B34" stroke-width="2.5"/></svg>
+  </div>
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="rv">
+        <h2>Let's make something loud.</h2>
+        <p style="margin-top:20px;font-size:1.1rem">Got footage sitting in a folder, a site that needs building, or a brand that looks different on every post? Send it over.</p>
+        <div class="big-links">
+          <a href="mailto:usmanjerry804@gmail.com"><em>Email</em>usmanjerry804@gmail.com</a>
+          <a href="tel:+923288864631"><em>Phone</em>+92 328 886 4631</a>
+          <span><em>Based in</em>Lahore, Pakistan</span>
+        </div>
+      </div>
+      <div class="form rv">
+        <div class="field"><label for="n">Your name</label><input id="n" type="text" placeholder="Who's writing?"></div>
+        <div class="field"><label for="e">Email</label><input id="e" type="email" placeholder="you@company.com"></div>
+        <div class="field"><label for="m">What do you need?</label><textarea id="m" placeholder="A 30-second ad, a landing page, a full brand kit…"></textarea></div>
+        <button class="btn fill" id="send" style="width:100%;justify-content:center">Send message</button>
+        <p class="sent" id="sent">Opening your mail app with the message ready.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Design viewer">
+  <button class="lb-btn lb-x" id="lbX" type="button" aria-label="Close viewer">&#10005;</button>
+  <button class="lb-btn lb-prev" id="lbP" type="button" aria-label="Previous piece">&#8249;</button>
+  <button class="lb-btn lb-next" id="lbN" type="button" aria-label="Next piece">&#8250;</button>
+  <figure>
+    <img id="lbImg" alt="">
+    <figcaption><b id="lbT"></b><span id="lbS"></span><em id="lbC"></em></figcaption>
+  </figure>
+</div>
+
+<footer class="foot">
+  <div class="wrap">
+    <a href="#top" class="brand" style="color:var(--paper)"><span class="dot"></span>USMAN</a>
+    <p>© 2026 Muhammad Usman · Edited, built and designed in Lahore</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- mobile menu ---- */
+  var burger = document.getElementById('burger'), menu = document.getElementById('menu');
+  burger.addEventListener('click', function(){
+    var open = menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      menu.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+      document.body.style.overflow='';
+    });
+  });
+
+  /* ---- hero timeline ---- */
+  var clips = Array.prototype.slice.call(document.querySelectorAll('.clip'));
+  var head  = document.getElementById('playhead');
+  var word  = document.getElementById('swapWord');
+  var hero  = document.querySelector('.hero');
+  var idx = 0, hold = false;
+
+  function move(){
+    var c = clips[idx];
+    if(!c || !head) return;
+    head.style.left = (c.offsetLeft + c.offsetWidth/2) + 'px';
+  }
+  function select(i, jump){
+    idx = i;
+    clips.forEach(function(c,n){ c.setAttribute('aria-selected', n===i); });
+    var c = clips[i];
+    word.textContent = c.dataset.word;
+    word.classList.remove('go'); void word.offsetWidth; if(!reduce) word.classList.add('go');
+    hero.style.setProperty('--accent', c.dataset.accent);
+    move();
+    if(jump){ var t = document.querySelector(c.dataset.go); if(t) t.scrollIntoView({behavior:'smooth'}); }
+  }
+  clips.forEach(function(c,i){
+    c.addEventListener('click', function(){ hold = true; select(i, c.getAttribute('aria-selected')==='true'); });
+    c.addEventListener('mouseenter', function(){ hold = true; });
+  });
+  select(0,false);
+  window.addEventListener('resize', move);
+  window.addEventListener('load', move);
+  if(!reduce){
+    setInterval(function(){ if(!hold) select((idx+1)%clips.length,false); }, 4200);
+  }
+
+  /* ---- timecode ---- */
+  var tc = document.getElementById('tc'), f = 0;
+  function pad(n){ return String(n).padStart(2,'0'); }
+  if(!reduce) setInterval(function(){
+    f += 3;
+    var s = Math.floor(f/30), m = Math.floor(s/60);
+    tc.textContent = '00:' + pad(m) + ':' + pad(s%60) + ':' + pad(f%30);
+  }, 100);
+
+  /* ---- reveal + skill bars ---- */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(!en.isIntersecting) return;
+      en.target.classList.add('in');
+      if(en.target.id === 'bars'){
+        en.target.querySelectorAll('.bar span').forEach(function(b,i){
+          setTimeout(function(){ b.style.width = b.dataset.w + '%'; }, i*90);
+        });
+      }
+      io.unobserve(en.target);
+    });
+  }, {threshold:.16, rootMargin:'0px 0px -60px'});
+  document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+
+  /* ---- active nav link ---- */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.navlinks a'));
+  var spy = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(!en.isIntersecting) return;
+      links.forEach(function(l){ l.classList.toggle('on', l.getAttribute('href') === '#'+en.target.id); });
+    });
+  }, {threshold:.3});
+  ['about','skills','web','design','video'].forEach(function(id){
+    var s = document.getElementById(id); if(s) spy.observe(s);
+  });
+
+  /* ---- parallax objects ---- */
+  if(!reduce){
+    var objs = Array.prototype.slice.call(document.querySelectorAll('.obj'));
+    var tick = false;
+    window.addEventListener('scroll', function(){
+      if(tick) return; tick = true;
+      requestAnimationFrame(function(){
+        var y = window.scrollY;
+        objs.forEach(function(o,i){
+          o.style.marginTop = (y * (i%2 ? -0.035 : 0.045)).toFixed(1) + 'px';
+        });
+        tick = false;
+      });
+    }, {passive:true});
+  }
+
+  /* ---- design strips + lightbox ---- */
+  var tiles = Array.prototype.slice.call(document.querySelectorAll('.tile'));
+  var lb=document.getElementById('lb'), lbImg=document.getElementById('lbImg'),
+      lbT=document.getElementById('lbT'), lbS=document.getElementById('lbS'), lbC=document.getElementById('lbC');
+  var cur=0, lastFocus=null;
+
+  document.querySelectorAll('.strip-nav button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var strip = btn.closest('.strip-head').nextElementSibling;
+      var tile = strip.querySelector('.tile');
+      var step = tile ? tile.offsetWidth + 14 : 200;
+      strip.scrollBy({left: step * 2 * parseInt(btn.dataset.scroll,10), behavior: reduce ? 'auto' : 'smooth'});
+    });
+  });
+
+  function show(i){
+    cur = (i + tiles.length) % tiles.length;
+    var t = tiles[cur];
+    lbImg.src = t.dataset.full;
+    lbImg.alt = t.dataset.title + ' — ' + t.dataset.client;
+    lbT.textContent = t.dataset.title;
+    lbS.textContent = t.dataset.note;
+    lbC.textContent = t.dataset.client + ' · ' + (cur + 1) + ' of ' + tiles.length;
+  }
+  function openLb(i){
+    lastFocus = document.activeElement;
+    show(i); lb.hidden = false;
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lbX').focus();
+  }
+  function closeLb(){
+    lb.hidden = true; document.body.style.overflow = '';
+    if(lastFocus) lastFocus.focus();
+  }
+  tiles.forEach(function(t,i){ t.addEventListener('click', function(){ openLb(i); }); });
+  document.getElementById('lbX').addEventListener('click', closeLb);
+  document.getElementById('lbP').addEventListener('click', function(){ show(cur-1); });
+  document.getElementById('lbN').addEventListener('click', function(){ show(cur+1); });
+  lb.addEventListener('click', function(e){ if(e.target === lb || e.target.tagName === 'FIGURE') closeLb(); });
+  document.addEventListener('keydown', function(e){
+    if(lb.hidden) return;
+    if(e.key === 'Escape') closeLb();
+    else if(e.key === 'ArrowRight') show(cur+1);
+    else if(e.key === 'ArrowLeft') show(cur-1);
+  });
+
+  /* swipe on mobile */
+  var sx = null;
+  lb.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; }, {passive:true});
+  lb.addEventListener('touchend', function(e){
+    if(sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    if(Math.abs(dx) > 55) show(cur + (dx < 0 ? 1 : -1));
+    sx = null;
+  }, {passive:true});
+
+  /* ---- contact form -> mail ---- */
+  document.getElementById('send').addEventListener('click', function(){
+    var n = document.getElementById('n').value.trim();
+    var e = document.getElementById('e').value.trim();
+    var m = document.getElementById('m').value.trim();
+    if(!m){ document.getElementById('m').focus(); return; }
+    var body = encodeURIComponent(m + '\n\n— ' + (n || 'Someone') + (e ? ' (' + e + ')' : ''));
+    var subj = encodeURIComponent('Project enquiry' + (n ? ' from ' + n : ''));
+    document.getElementById('sent').style.display = 'block';
+    window.location.href = 'mailto:usmanjerry804@gmail.com?subject=' + subj + '&body=' + body;
+  });
+})();
+</script>
+</body>
+</html>

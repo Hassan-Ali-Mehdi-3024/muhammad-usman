@@ -1,0 +1,18 @@
+# Treat media as binary so Git never tries to diff or merge it
+*.mp4   binary
+*.webp  binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.woff2 binary
+
+# Normalise line endings on text
+*.html  text eol=lf
+*.css   text eol=lf
+*.js    text eol=lf
+*.md    text eol=lf
+*.sh    text eol=lf
+*.json  text eol=lf
+
+# If the videos start changing often, move them to LFS instead:
+#   git lfs install && git lfs track "*.mp4" && git add .gitattributes
