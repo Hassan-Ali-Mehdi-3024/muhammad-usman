@@ -218,11 +218,6 @@ p{max-width:62ch}
 .chip{background:var(--paper);border:var(--edge);border-radius:999px;padding:9px 16px;font-weight:700;font-size:.9rem;box-shadow:3px 3px 0 var(--ink)}
 .chip.hot{background:var(--coral)}
 
-.crew{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:clamp(56px,7vw,90px)}
-.crew-card{display:flex;gap:18px;align-items:center;background:var(--paper);border:var(--edge);border-radius:var(--r);padding:18px;box-shadow:7px 7px 0 var(--ink)}
-.crew-card img{width:92px;height:92px;flex:none;object-fit:cover;border:2.5px solid var(--ink);border-radius:52% 48% 44% 56%/48% 56% 44% 52%}
-.crew-card .role{font-weight:700;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);opacity:.55;margin-top:2px}
-.crew-card p{font-size:.94rem;margin-top:7px;opacity:.8}
 
 /* ============ SKILLS ============ */
 .s-skills{background:var(--ink);color:var(--paper)}
@@ -372,7 +367,7 @@ p{max-width:62ch}
 @media(max-width:700px){
   .portrait{display:none}
   .hero{padding-top:clamp(116px,26vw,150px)}
-  .grid-2,.grid-4,.bars,.crew,.vgrid3{grid-template-columns:1fr}
+  .grid-2,.grid-4,.bars,.vgrid3{grid-template-columns:1fr}
   .vcard.feature video{aspect-ratio:16/9}
   .dcard.wide{grid-template-columns:1fr}
   .client{box-shadow:6px 6px 0 var(--ink)}
@@ -385,7 +380,6 @@ p{max-width:62ch}
   .card{box-shadow:6px 6px 0 var(--c)}
   .obj.hide-s{display:none}
   .foot .wrap{justify-content:center;text-align:center}
-  .crew-card{align-items:flex-start}
   .form{box-shadow:6px 6px 0 var(--ink)}
   .big-links a,.big-links span{flex-wrap:wrap;gap:4px 12px}
   .big-links em{min-width:100%}
@@ -397,7 +391,6 @@ p{max-width:62ch}
   .btns{gap:10px}
   .navbar{padding:6px 6px 6px 14px}
   .brand{font-size:.98rem}
-  .crew-card img{width:74px;height:74px}
   .card,.dcard,.cert,.form{border-radius:20px}
 }
 @media(max-height:520px) and (orientation:landscape){
@@ -524,22 +517,6 @@ p{max-width:62ch}
       </div>
     </div>
 
-    <div class="crew rv">
-      <div class="crew-card">
-        <img src="assets/sehrish.webp" loading="lazy" decoding="async" alt="Sehrish Ameer">
-        <div>
-          <h3>Sehrish Ameer</h3>
-          <div class="role">Marketing manager</div>
-          <p>Strategy and brand management — she decides where the work needs to land.</p>
-        </div>
-      </div>
-      <div class="crew-card">
-        <img src="assets/iqra.webp" loading="lazy" decoding="async" alt="Iqra Asghar">
-        <div>
-          <h3>Iqra Asghar</h3>
-          <div class="role">Web developer</div>
-          <p>Builds modern, responsive front-ends. My go-to on bigger site jobs.</p>
-        </div>
       </div>
     </div>
   </div>
